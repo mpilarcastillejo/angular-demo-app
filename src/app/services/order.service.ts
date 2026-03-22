@@ -6,7 +6,9 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { PaginatedOrders } from '../models/order.model';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class OrderService {
   private readonly apiUrl = '/api/v1/orders';
 

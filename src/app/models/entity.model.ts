@@ -3,14 +3,14 @@
 export interface Order {
   orderNumber: string;
   date: string; // ISO 8601 date string
-  total: number;
+  total: number; // Total amount in currency
   status: OrderStatus;
 }
 
 export enum OrderStatus {
-  Delivered = 'Delivered',
-  Pending = 'Pending',
-  Canceled = 'Canceled'
+  Delivered = 'delivered',
+  Pending = 'pending',
+  Cancelled = 'cancelled'
 }
 
 export interface PaginatedOrders {
