@@ -1,14 +1,14 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
-import { OrderListComponent } from './order-list.component';
-import { OrderService } from '../services/order.service';
 import { Order } from '../models/order.model';
+import { OrderService } from '../services/order.service';
+import { OrderListComponent } from './order-list.component';
 
 const MOCK_ORDERS: Order[] = [
   { orderNumber: '12345', date: '2023-10-01', total: 100, status: 'Pending' },
-  { orderNumber: '12346', date: '2023-10-02', total: 150, status: 'Shipped' }
+  { orderNumber: '12346', date: '2023-10-02', total: 150, status: 'Shipped' },
 ];
 
 const MOCK_PAGINATED_ORDERS = { orders: MOCK_ORDERS };
@@ -29,9 +29,9 @@ describe('OrderListComponent', () => {
       declarations: [OrderListComponent],
       providers: [
         { provide: OrderService, useValue: orderServiceSpy },
-        { provide: Router, useValue: routerSpy }
+        { provide: Router, useValue: routerSpy },
       ],
-      schemas: [NO_ERRORS_SCHEMA]
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 
@@ -63,7 +63,7 @@ describe('OrderListComponent', () => {
       { field: 'orderNumber', header: 'Order Number' },
       { field: 'date', header: 'Date' },
       { field: 'total', header: 'Total' },
-      { field: 'status', header: 'Status' }
+      { field: 'status', header: 'Status' },
     ]);
   });
 });
