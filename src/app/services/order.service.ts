@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { PaginatedOrders } from '../models/order.model';
+import { Order, PaginatedOrders } from '../models/order.model';
 
 @Injectable({
   providedIn: 'root'
@@ -21,10 +21,12 @@ export class OrderService {
 
     return this.http.get<PaginatedOrders>(this.apiUrl, { params })
       .pipe(
-        catchError(error => {
-          console.error('Error fetching orders:', error);
-          return throwError(() => new Error('Failed to fetch orders'));
-        })
+        catchError(this.handleError)
       );
+  }
+
+  private handleError(error: any): Observable<never> {
+    console.error('An error occurred:', error);
+    return throwError(() => new Error('Something bad happened; please try again later.'));
   }
 }
