@@ -2,7 +2,7 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { Observable } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Order, PaginatedOrders } from '../models/order.model';
 
@@ -21,12 +21,20 @@ export class OrderService {
 
     return this.http.get<PaginatedOrders>(this.apiUrl, { params })
       .pipe(
-        catchError(this.handleError)
+        catchError(this.handleError<PaginatedOrders>('getAll', {
+          orders: [],
+          currentPage: 0,
+          totalPages: 0,
+          pageSize: 0,
+          totalItems: 0
+        }))
       );
   }
 
-  private handleError(error: any): Observable<never> {
-    console.error('An error occurred:', error);
-    return throwError(() => new Error('Something bad happened; please try again later.'));
+  private handleError<T>(operation = 'operation', result?: T) {
+    return (error: any): Observable<T> => {
+      console.error(`${operation} failed: ${error.message}`);
+      return of(result as T);
+    };
   }
 }

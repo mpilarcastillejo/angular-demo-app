@@ -1,17 +1,23 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
-import { Order } from '../models/order.model';
-import { OrderService } from '../services/order.service';
 import { OrderListComponent } from './order-list.component';
+import { OrderService } from '../services/order.service';
+import { Order, PaginatedOrders } from '../models/order.model';
 
 const MOCK_ORDERS: Order[] = [
-  { orderNumber: '12345', date: '2023-10-01', total: 100, status: 'Pending' },
-  { orderNumber: '12346', date: '2023-10-02', total: 150, status: 'Shipped' },
+  { orderNumber: '123', date: '2023-10-01', total: 100, status: 'Pending' },
+  { orderNumber: '124', date: '2023-10-02', total: 200, status: 'Shipped' }
 ];
 
-const MOCK_PAGINATED_ORDERS = { orders: MOCK_ORDERS };
+const MOCK_PAGINATED_ORDERS: PaginatedOrders = {
+  orders: MOCK_ORDERS,
+  currentPage: 1,
+  totalPages: 1,
+  pageSize: 10,
+  totalItems: 2
+};
 
 describe('OrderListComponent', () => {
   let component: OrderListComponent;
@@ -29,9 +35,9 @@ describe('OrderListComponent', () => {
       declarations: [OrderListComponent],
       providers: [
         { provide: OrderService, useValue: orderServiceSpy },
-        { provide: Router, useValue: routerSpy },
+        { provide: Router, useValue: routerSpy }
       ],
-      schemas: [NO_ERRORS_SCHEMA],
+      schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
   });
 
@@ -53,7 +59,7 @@ describe('OrderListComponent', () => {
   }));
 
   it('should navigate to order detail on row click', () => {
-    const order = MOCK_ORDERS[0];
+    const order: Order = MOCK_ORDERS[0];
     component.navigateToDetail(order);
     expect(routerSpy.navigate).toHaveBeenCalledWith(['/order-detail', order.orderNumber]);
   });
@@ -63,7 +69,7 @@ describe('OrderListComponent', () => {
       { field: 'orderNumber', header: 'Order Number' },
       { field: 'date', header: 'Date' },
       { field: 'total', header: 'Total' },
-      { field: 'status', header: 'Status' },
+      { field: 'status', header: 'Status' }
     ]);
   });
 });

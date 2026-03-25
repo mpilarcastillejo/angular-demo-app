@@ -8,9 +8,9 @@ export interface Order {
 }
 
 export enum OrderStatus {
-  Delivered = 'delivered',
-  Pending = 'pending',
-  Cancelled = 'cancelled'
+  Delivered = 'Delivered',
+  Pending = 'Pending',
+  Canceled = 'Canceled'
 }
 
 export interface PaginatedOrders {
@@ -18,5 +18,5 @@ export interface PaginatedOrders {
   currentPage: number;
   totalPages: number;
   pageSize: number;
-  totalOrders: number;
+  totalItems: number;
 }
