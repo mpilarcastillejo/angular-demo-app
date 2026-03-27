@@ -1,22 +1,31 @@
-// Complete TypeScript code here
+// TypeScript interfaces and enums for the user story
 
-export interface Order {
-  orderNumber: string;
-  date: string; // ISO 8601 date string
-  total: number; // Total amount in currency
-  status: OrderStatus;
+export interface NavigationDesign {
+  primaryColor: string; // Hex color code
+  secondaryColor: string; // Hex color code
+  typography: string; // Font family name
 }
 
-export enum OrderStatus {
-  Delivered = 'Delivered',
-  Pending = 'Pending',
-  Canceled = 'Canceled'
+export interface FunctionalCriteria {
+  minimumTouchArea: number; // Minimum touch area in pixels
+  contrastLevel: string; // Contrast level, e.g., 'AA'
 }
 
-export interface PaginatedOrders {
-  orders: Order[];
-  currentPage: number;
-  totalPages: number;
-  pageSize: number;
-  totalItems: number;
+export interface TechnicalCriteria {
+  framework: string; // Framework name
+  standaloneComponents: boolean; // Whether standalone components are used
+  stateManagement: string; // State management strategy
+  httpClient: string; // HTTP client used
+  authMethod: string; // Authentication method
+  endpoints: string[]; // List of endpoints
+  needsMock: boolean; // Whether mocking is needed
+}
+
+export interface UserStory {
+  role: string; // User role
+  goal: string; // User goal
+  reason: string; // Reason for the goal
+  functionalCriteria: FunctionalCriteria; // Functional criteria
+  technicalCriteria: TechnicalCriteria; // Technical criteria
+  design: NavigationDesign; // Design specifications
 }

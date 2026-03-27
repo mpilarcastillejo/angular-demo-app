@@ -1,0 +1,10 @@
+<div class="flex flex-col min-h-screen bg-secondary_color">
+  <app-toolbar class="bg-primary_color text-white"></app-toolbar>
+  <div class="flex flex-1">
+    <app-sidenav class="hidden md:block w-64 bg-primary_color text-white"></app-sidenav>
+    <div class="flex-1 p-4">
+      <ng-content></ng-content>
+    </div>
+  </div>
+  <app-bottom-nav class="block md:hidden bg-primary_color text-white"></app-bottom-nav>
+</div>
