@@ -1,34 +1,40 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { MainNavigationComponent } from './main-navigation.component';
-import { EntityService } from 'services/entity.service';
+import { EntityListComponent } from './entity-list.component';
+import { ShoppingListService } from '../../services/shopping-list.service';
 import { of } from 'rxjs';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
-const MOCK_DATA = [
-  { id: 1, name: 'Entity One' },
-  { id: 2, name: 'Entity Two' }
+interface ShoppingListItem {
+  id: number;
+  name: string;
+  quantity: number;
+}
+
+const MOCK_SHOPPING_LIST: ShoppingListItem[] = [
+  { id: 1, name: 'Apples', quantity: 3 },
+  { id: 2, name: 'Bananas', quantity: 5 }
 ];
 
-describe('MainNavigationComponent', () => {
-  let component: MainNavigationComponent;
-  let fixture: ComponentFixture<MainNavigationComponent>;
-  let entityServiceSpy: jasmine.SpyObj<EntityService>;
+describe('EntityListComponent', () => {
+  let component: EntityListComponent;
+  let fixture: ComponentFixture<EntityListComponent>;
+  let shoppingListServiceSpy: jasmine.SpyObj<ShoppingListService>;
 
   beforeEach(async () => {
-    entityServiceSpy = jasmine.createSpyObj('EntityService', ['getAll']);
-    entityServiceSpy.getAll.and.returnValue(of(MOCK_DATA));
+    shoppingListServiceSpy = jasmine.createSpyObj('ShoppingListService', ['getAll']);
+    shoppingListServiceSpy.getAll.and.returnValue(of(MOCK_SHOPPING_LIST));
 
     await TestBed.configureTestingModule({
-      declarations: [MainNavigationComponent],
+      declarations: [EntityListComponent],
       providers: [
-        { provide: EntityService, useValue: entityServiceSpy }
+        { provide: ShoppingListService, useValue: shoppingListServiceSpy }
       ],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(MainNavigationComponent);
+    fixture = TestBed.createComponent(EntityListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -37,22 +43,12 @@ describe('MainNavigationComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should load data on init', fakeAsync(() => {
+  it('should load shopping list on init', fakeAsync(() => {
     component.ngOnInit();
     tick();
-    expect(entityServiceSpy.getAll).toHaveBeenCalled();
-    expect(component.entities()).toEqual(MOCK_DATA);
+    expect(shoppingListServiceSpy.getAll).toHaveBeenCalled();
+    expect(component.shoppingList()).toEqual(MOCK_SHOPPING_LIST);
   }));
 
-  // Event test placeholder (no specific event interaction in the provided component)
-  it('should handle user interactions correctly', () => {
-    // Example: expect(component.someEvent.emit).toHaveBeenCalled();
-  });
-
-  // Input test placeholder (no @Input properties in the provided component)
-  it('should set @Input properties correctly', () => {
-    // Example: component.someInput = 'test';
-    // fixture.detectChanges();
-    // expect(component.someInput).toBe('test');
-  });
+  // No user interaction or @Input properties to test in this component
 });
